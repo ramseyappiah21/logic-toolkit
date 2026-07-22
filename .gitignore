@@ -1,0 +1,39 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.env
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Tools / IDE
+.idea/
+.vscode/
+*.swp
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# App data
+database/*.db
+database/*.db-journal
+*.pdf
+!docs/**
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Qt
+*.qmlc
+*.jsc
