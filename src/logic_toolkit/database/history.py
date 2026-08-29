@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -10,6 +11,9 @@ from pathlib import Path
 
 
 def _default_db_path() -> Path:
+    # Serverless (Vercel) only allows writes under /tmp
+    if os.environ.get("VERCEL") or os.environ.get("AWS_LAMBDA_FUNCTION_NAME"):
+        return Path("/tmp") / "logic_toolkit.db"
     root = Path(__file__).resolve().parents[3]  # project root
     db_dir = root / "database"
     db_dir.mkdir(parents=True, exist_ok=True)

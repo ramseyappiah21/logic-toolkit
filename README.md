@@ -21,7 +21,7 @@ Built for **UMaT CE 474 – Logic of Computer Science (Group Project 2)** qualit
 | **SAT Solver** | DPLL (optional Z3 / MiniSAT) |
 | **Predicate Translator** | English → first-order logic (editable) |
 | **Proof Assistant** | Direct, contradiction, contrapositive, natural deduction |
-| **Modern GUI** | VS Code–style UI, dark/light themes, history, shortcuts |
+| **Modern GUI** | VS Code–style desktop UI + browser website, dark theme, history, shortcuts |
 
 ## Architecture (MVC)
 
@@ -45,12 +45,17 @@ source .venv/bin/activate
 # 2. Install dependencies
 pip install -r requirements.txt
 
-# 3. Run the application
+# 3a. Desktop app (PySide6)
 python main.py
+
+# 3b. Website (browser) — http://127.0.0.1:8000
+python run_web.py
 
 # 4. Run tests
 pytest -v
 ```
+
+See [docs/WEBSITE.md](docs/WEBSITE.md) for the web UI and REST API.
 
 ## Project Structure
 
@@ -78,6 +83,7 @@ logic-toolkit/
 | Document | Path |
 |----------|------|
 | Installation Guide | [docs/INSTALLATION.md](docs/INSTALLATION.md) |
+| Website Guide | [docs/WEBSITE.md](docs/WEBSITE.md) |
 | User Manual | [docs/USER_MANUAL.md](docs/USER_MANUAL.md) |
 | Technical Documentation | [docs/TECHNICAL.md](docs/TECHNICAL.md) |
 | Algorithm Documentation | [docs/ALGORITHMS.md](docs/ALGORITHMS.md) |

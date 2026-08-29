@@ -29,6 +29,15 @@ pip install -r requirements.txt
 python main.py
 ```
 
+### Website (browser)
+
+```powershell
+pip install -r requirements.txt
+python run_web.py
+```
+
+Then open http://127.0.0.1:8000
+
 ## Verify installation
 
 ```bash

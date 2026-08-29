@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Logic Toolkit — Intelligent Verification</title>
+  <meta name="description" content="Intelligent Logic Verification and Automated Reasoning Toolkit. Truth tables, CNF, resolution, SAT, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-mark">⊢</span>
+        <span class="brand-name">Logic Toolkit</span>
+      </div>
+      <nav class="nav" id="nav">
+        <button type="button" data-page="home" class="nav-item active">Home</button>
+        <button type="button" data-page="truth" class="nav-item">Truth Table</button>
+        <button type="button" data-page="equiv" class="nav-item">Equivalence</button>
+        <button type="button" data-page="cnf" class="nav-item">CNF Converter</button>
+        <button type="button" data-page="resolution" class="nav-item">Resolution</button>
+        <button type="button" data-page="sat" class="nav-item">SAT Solver</button>
+        <button type="button" data-page="predicate" class="nav-item">Predicate</button>
+        <button type="button" data-page="proof" class="nav-item">Proof Assistant</button>
+        <button type="button" data-page="history" class="nav-item">History</button>
+        <button type="button" data-page="help" class="nav-item">Help</button>
+      </nav>
+      <p class="sidebar-foot">UMaT CE 474 · Desktop + Web</p>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+        <p class="topbar-hint">Operators: <code>~</code> <code>&amp;</code> <code>|</code> <code>-&gt;</code> <code>&lt;-&gt;</code> or ¬ ∧ ∨ → ↔</p>
+      </header>
+
+      <!-- HOME -->
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Automated reasoning</p>
+            <h1 class="brand-hero">Logic Toolkit</h1>
+            <p class="lede">Verify propositions, prove arguments, and translate English into formal logic — in the browser.</p>
+            <div class="cta-row">
+              <button type="button" class="btn primary" data-go="truth">Open Truth Table</button>
+              <button type="button" class="btn ghost" data-go="help">Operator guide</button>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="grid-glow"></div>
+            <pre class="formula-wall">P → Q
+¬P ∨ Q
+∀x(Student(x) → Passed(x, Logic))
+□</pre>
+          </div>
+        </div>
+        <section class="module-strip">
+          <h2>Modules</h2>
+          <div class="module-grid">
+            <button type="button" class="mod" data-go="truth"><strong>Truth Table</strong><span>Classify tautology, contradiction, contingency</span></button>
+            <button type="button" class="mod" data-go="equiv"><strong>Equivalence</strong><span>Compare two formulas with counter-examples</span></button>
+            <button type="button" class="mod" data-go="cnf"><strong>CNF / DNF</strong><span>Step-by-step normalisation</span></button>
+            <button type="button" class="mod" data-go="resolution"><strong>Resolution</strong><span>Refutation proofs</span></button>
+            <button type="button" class="mod" data-go="sat"><strong>SAT</strong><span>DPLL satisfiability</span></button>
+            <button type="button" class="mod" data-go="predicate"><strong>Predicate</strong><span>English → first-order logic</span></button>
+            <button type="button" class="mod" data-go="proof"><strong>Proof</strong><span>Direct, contradiction, contrapositive</span></button>
+            <button type="button" class="mod" data-go="history"><strong>History</strong><span>Saved computations</span></button>
+          </div>
+        </section>
+      </section>
+
+      <!-- TRUTH -->
+      <section class="page" id="page-truth">
+        <h2 class="page-title">Truth Table Generator</h2>
+        <p class="page-sub">Enter a propositional formula. Example: <code>(P -&gt; Q) &amp; P</code></p>
+        <label class="field"><span>Formula</span><textarea id="truth-formula" rows="2" placeholder="P -> Q"></textarea></label>
+        <button type="button" class="btn primary" id="truth-run">Generate</button>
+        <div id="truth-out" class="out"></div>
+      </section>
+
+      <!-- EQUIV -->
+      <section class="page" id="page-equiv">
+        <h2 class="page-title">Logical Equivalence</h2>
+        <p class="page-sub">Classic check: <code>P -&gt; Q</code> vs <code>~P | Q</code></p>
+        <label class="field"><span>Formula A</span><textarea id="equiv-a" rows="2" placeholder="P -> Q"></textarea></label>
+        <label class="field"><span>Formula B</span><textarea id="equiv-b" rows="2" placeholder="~P | Q"></textarea></label>
+        <button type="button" class="btn primary" id="equiv-run">Check Equivalence</button>
+        <div id="equiv-out" class="out"></div>
+      </section>
+
+      <!-- CNF -->
+      <section class="page" id="page-cnf">
+        <h2 class="page-title">CNF / DNF Converter</h2>
+        <p class="page-sub">Every transformation step is shown.</p>
+        <label class="field"><span>Formula</span><textarea id="cnf-formula" rows="2" placeholder="P -> Q"></textarea></label>
+        <button type="button" class="btn primary" id="cnf-run">Convert</button>
+        <div id="cnf-out" class="out"></div>
+      </section>
+
+      <!-- RESOLUTION -->
+      <section class="page" id="page-resolution">
+        <h2 class="page-title">Resolution Theorem Prover</h2>
+        <p class="page-sub">Premises (one per line) and a conclusion.</p>
+        <label class="field"><span>Premises</span><textarea id="res-premises" rows="4" placeholder="P -> Q&#10;P"></textarea></label>
+        <label class="field"><span>Conclusion</span><input id="res-conclusion" type="text" placeholder="Q" /></label>
+        <button type="button" class="btn primary" id="res-run">Prove</button>
+        <div id="res-out" class="out"></div>
+      </section>
+
+      <!-- SAT -->
+      <section class="page" id="page-sat">
+        <h2 class="page-title">SAT Solver</h2>
+        <p class="page-sub">DPLL by default; Z3 / MiniSAT if installed on the server.</p>
+        <label class="field"><span>Formula</span><textarea id="sat-formula" rows="2" placeholder="(P | Q) &amp; ~P"></textarea></label>
+        <label class="field inline"><span>Engine</span>
+          <select id="sat-engine"><option>DPLL</option><option>Z3</option><option>MiniSAT</option></select>
+        </label>
+        <button type="button" class="btn primary" id="sat-run">Solve</button>
+        <div id="sat-out" class="out"></div>
+      </section>
+
+      <!-- PREDICATE -->
+      <section class="page" id="page-predicate">
+        <h2 class="page-title">Predicate Logic Translator</h2>
+        <p class="page-sub">Translate English, edit the formula, then confirm.</p>
+        <label class="field"><span>English</span><input id="pred-english" type="text" placeholder="Every student passed Logic." /></label>
+        <button type="button" class="btn primary" id="pred-run">Translate</button>
+        <label class="field"><span>Formula (editable)</span><input id="pred-formula" type="text" /></label>
+        <button type="button" class="btn ghost" id="pred-confirm" disabled>Confirm</button>
+        <div id="pred-out" class="out"></div>
+      </section>
+
+      <!-- PROOF -->
+      <section class="page" id="page-proof">
+        <h2 class="page-title">Proof Assistant</h2>
+        <p class="page-sub">Direct, contradiction, contrapositive, or natural deduction.</p>
+        <label class="field"><span>Premises</span><textarea id="proof-premises" rows="4" placeholder="P -> Q&#10;P"></textarea></label>
+        <label class="field"><span>Goal</span><input id="proof-goal" type="text" placeholder="Q" /></label>
+        <label class="field inline"><span>Method</span>
+          <select id="proof-method">
+            <option value="direct">Direct</option>
+            <option value="contradiction">Contradiction</option>
+            <option value="contrapositive">Contrapositive</option>
+            <option value="natural_deduction">Natural Deduction</option>
+          </select>
+        </label>
+        <button type="button" class="btn primary" id="proof-run">Generate Proof</button>
+        <div id="proof-out" class="out"></div>
+      </section>
+
+      <!-- HISTORY -->
+      <section class="page" id="page-history">
+        <h2 class="page-title">History</h2>
+        <div class="row">
+          <input id="hist-q" type="search" placeholder="Search…" />
+          <button type="button" class="btn primary" id="hist-search">Search</button>
+          <button type="button" class="btn ghost" id="hist-clear">Clear all</button>
+        </div>
+        <div id="hist-out" class="out"></div>
+      </section>
+
+      <!-- HELP -->
+      <section class="page" id="page-help">
+        <h2 class="page-title">Help</h2>
+        <div class="help-panel">
+          <h3>Operators</h3>
+          <ul>
+            <li><strong>NOT</strong> — ¬ &nbsp; <code>~</code> <code>!</code> <code>not</code></li>
+            <li><strong>AND</strong> — ∧ &nbsp; <code>&amp;</code> <code>and</code></li>
+            <li><strong>OR</strong> — ∨ &nbsp; <code>|</code> <code>or</code></li>
+            <li><strong>XOR</strong> — ⊕ &nbsp; <code>^</code> <code>xor</code></li>
+            <li><strong>Implies</strong> — → &nbsp; <code>-&gt;</code> <code>=&gt;</code></li>
+            <li><strong>Iff</strong> — ↔ &nbsp; <code>&lt;-&gt;</code> <code>&lt;=&gt;</code></li>
+          </ul>
+          <h3>Desktop app</h3>
+          <p>This website uses the same reasoning engine as the PySide6 desktop app. Run locally with <code>python run_web.py</code> or <code>python main.py</code> for the GUI.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
