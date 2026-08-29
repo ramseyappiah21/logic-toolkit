@@ -1,6 +1,7 @@
 {
   "buildCommand": "rm -rf public && mkdir -p public && cp -r web/. public/",
   "outputDirectory": "public",
+  "installCommand": "pip install -r api/requirements.txt",
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api" }
   ],

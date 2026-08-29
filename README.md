@@ -43,7 +43,10 @@ python -m venv .venv
 source .venv/bin/activate
 
 # 2. Install dependencies
+# Web / shared:
 pip install -r requirements.txt
+# Desktop GUI extras:
+pip install -r requirements-desktop.txt
 
 # 3a. Desktop app (PySide6)
 python main.py
@@ -55,7 +58,7 @@ python run_web.py
 pytest -v
 ```
 
-See [docs/WEBSITE.md](docs/WEBSITE.md) for the web UI and REST API.
+See [docs/WEBSITE.md](docs/WEBSITE.md) for the web UI, REST API, and **Vercel deploy**.
 
 ## Project Structure
 

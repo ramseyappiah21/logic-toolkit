@@ -11,3 +11,5 @@ docs
 tests
 assets
 .cursor
+src/logic_toolkit/gui
+requirements-desktop.txt
