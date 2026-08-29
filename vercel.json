@@ -2,11 +2,12 @@
   "buildCommand": "rm -rf public && mkdir -p public && cp -r web/. public/",
   "outputDirectory": "public",
   "installCommand": "pip install -r api/requirements.txt",
-  "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api" }
-  ],
   "functions": {
     "api/index.py": {
+      "maxDuration": 30,
+      "includeFiles": "src/logic_toolkit/**"
+    },
+    "api/[...path].py": {
       "maxDuration": 30,
       "includeFiles": "src/logic_toolkit/**"
     }
