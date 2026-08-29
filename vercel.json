@@ -1,8 +1,6 @@
 {
-  "framework": null,
-  "buildCommand": "rm -rf public && mkdir -p public && cp -r web/. public/",
+  "buildCommand": "mkdir -p public && cp -r web/. public/",
   "outputDirectory": "public",
-  "installCommand": "pip install -r api/requirements.txt",
   "functions": {
     "api/index.py": {
       "maxDuration": 30,
